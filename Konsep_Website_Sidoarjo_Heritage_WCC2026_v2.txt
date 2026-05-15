@@ -1,0 +1,192 @@
+
+DOKUMEN KONSEP WEBSITE
+Sidoarjo Heritage
+
+Oleh-oleh Khas Delta Sidoarjo
+
+LombaWeb Creation Competition (WCC) 2026TemaRevitalizing Local Business: Transformasi Digital UMKMTech StackLaravel 13 + Tailwind CSS + MySQL + MidtransTim2 OrangDurasi Pengerjaan1-2 Minggu
+2026
+
+
+BAB 1 — GAMBARAN UMUM PROYEK
+
+1.1 Identitas UMKM
+UMKM yang menjadi objek website ini adalah usaha oleh-oleh khas Sidoarjo yang sudah berdiri lama dan terpercaya di masyarakat. Berikut adalah identitas lengkap UMKM:
+
+AtributDetailNama UMKMSidoarjo Heritage — Oleh-oleh Khas DeltaTaglineCita Rasa Sidoarjo, Sampai ke Seluruh IndonesiaJenis UsahaOleh-oleh & Produk Kuliner Khas SidoarjoProduk UtamaPetis Udang, Kerupuk Udang, Bandeng Presto, Otak-otak Bandeng, Kue Gipang, Terasi Udang, Kupang LontongLokasiSidoarjo, Jawa TimurStatusUMKM terpercaya, sudah beroperasi lama
+1.2 Latar Belakang
+Sidoarjo dikenal sebagai kota penghasil produk oleh-oleh khas berbasis hasil laut yang kaya cita rasa. Namun sebagian besar UMKM oleh-oleh Sidoarjo masih mengandalkan penjualan offline dan promosi dari mulut ke mulut. Potensi pasar digital yang sangat besar belum dimanfaatkan secara optimal.
+Website Sidoarjo Heritage hadir sebagai solusi transformasi digital yang tidak hanya berfungsi sebagai katalog online, tetapi juga sebagai platform interaktif yang dilengkapi Sistem Pendukung Keputusan (SPK) untuk membantu baik pembeli maupun pemilik UMKM dalam mengambil keputusan yang lebih tepat dan efisien.
+
+1.3 Tujuan Website
+• Meningkatkan visibilitas dan jangkauan pasar UMKM Sidoarjo ke seluruh Indonesia
+• Mempermudah interaksi antara pemilik UMKM dan pelanggan secara digital
+• Menghadirkan fitur SPK sisi pembeli: rekomendasi produk berdasarkan kondisi kesehatan, budget, dan preferensi
+• Menghadirkan fitur SPK sisi penjual: prioritas produk unggulan untuk difokuskan setiap bulan
+• Menyediakan sistem pemesanan online dengan pembayaran via Midtrans Payment Gateway
+• Memberikan pengalaman pengguna yang optimal di semua perangkat (desktop & mobile)
+
+1.4 Tech Stack
+LayerTeknologiFungsiBackend FrameworkLaravel 13Routing, controller, model, API, business logicFrontend StylingTailwind CSSUI styling responsif, utility-first CSSDatabaseMySQLPenyimpanan data produk, user, pesanan, SPKTemplatingBlade (Laravel)Server-side rendering halaman webPayment GatewayMidtrans SnapPembayaran online: VA, QRIS, e-wallet, kartuAuth PemilikLaravel BreezeAutentikasi khusus pemilik UMKM untuk akses dashboard adminAuth PembeliLaravel Socialite + Google OAuthLogin/Register pembeli via Email+Password atau akun Google (satu klik)AnimasiAlpine.jsInteraktivitas ringan, wizard step SPK, modal popup authLogika SPKPHP murniImplementasi algoritma SAW dan AHP di backendDeploymentShared Hosting / VPSHosting website Laravel production
+
+BAB 2 — STRUKTUR & HALAMAN WEBSITE
+
+2.1 Peta Situs (Sitemap)
+Website Sidoarjo Heritage terbagi menjadi dua area utama: area publik untuk pengunjung/pembeli, dan area dashboard khusus pemilik UMKM yang dilindungi autentikasi.
+
+A. Area Publik (Pengunjung)
+RouteNama HalamanDeskripsi/Landing PageHero section, tagline, CTA, highlight produk unggulan, testimoni singkat — AKSES BEBAS/tentangTentang KamiProfil UMKM, sejarah, lokasi toko, Google Maps embed, kontak — AKSES BEBAS/produkKatalog ProdukSemua produk, filter kategori & harga, search, label Best Seller / Aman Diabetes — AKSES BEBAS/produk/{id}Detail ProdukFoto produk, deskripsi, komposisi, info alergen, harga — tombol Beli memicu modal login jika belum login/rekomendasiSPK PembeliWizard 4 langkah rekomendasi produk — AKSES BEBAS, hasil bisa dilihat tanpa login/registerDaftar AkunForm registrasi: nama, email, password, nomor WA, alamat lengkap — atau daftar via Google OAuth/loginMasuk AkunLogin via Email+Password atau tombol Login dengan Google (OAuth Socialite)/profilProfil PembeliEdit data diri, alamat pengiriman tersimpan, riwayat pesanan — LOGIN REQUIRED/keranjangKeranjang BelanjaDaftar produk dipilih, jumlah, subtotal — LOGIN REQUIRED untuk lanjut checkout/checkoutCheckoutData pembeli auto-filled dari profil, konfirmasi alamat pengiriman, pilih metode kirim — LOGIN REQUIRED/pembayaran/{order}PembayaranIntegrasi Midtrans Snap popup, pilih metode bayar — LOGIN REQUIRED/pesanan/{order}/suksesSukses PesananKonfirmasi pembayaran berhasil, nomor pesanan, estimasi pengiriman, link tracking/pesananRiwayat PesananSemua pesanan pembeli, filter status, detail pesanan, nomor resi — LOGIN REQUIRED/lacak-pesananLacak PesananInput nomor pesanan, tampil status real-time — AKSES BEBAS/testimoniTestimoniUlasan pelanggan, rating bintang, foto produk yang dibeli — AKSES BEBAS
+B. Area Dashboard Pemilik (Login Required)
+RouteNama HalamanDeskripsi/dashboardRingkasan BisnisTotal produk, total pesanan masuk, total pendapatan, pesanan terbaru/dashboard/produkKelola ProdukCRUD produk: tambah, edit, hapus, atur stok, input atribut SPK/dashboard/pesananKelola PesananDaftar semua pesanan, filter status, update status pengiriman/dashboard/spkSPK PenjualPilih momen bulan ini, tandai kondisi stok & bahan baku, lihat ranking & rekomendasi aksi (fitur unggulan)/dashboard/testimoniKelola TestimoniModerasi ulasan pelanggan, approve/reject tampil di publik/dashboard/pengaturanPengaturanProfil toko, kontak, info pengiriman, konfigurasi Midtrans
+
+BAB 3 — SISTEM AUTENTIKASI PEMBELI
+
+3.1 Filosofi Desain: Guest-Friendly, Purchase-Protected
+Website Sidoarjo Heritage menerapkan pendekatan Guest-Friendly, Purchase-Protected — pengunjung bebas menjelajahi seluruh konten website tanpa perlu login, namun wajib memiliki akun terverifikasi untuk melakukan pemesanan. Pendekatan ini memaksimalkan pengalaman browsing sekaligus memastikan setiap transaksi terlacak dengan jelas.
+
+FiturTanpa Login (Guest)Dengan Login (Member)Lihat Landing PageBisaBisaBrowse Katalog ProdukBisaBisaGunakan SPK RekomendasiBisaBisaLihat Detail ProdukBisaBisaLacak Pesanan (dengan kode)BisaBisaLihat TestimoniBisaBisaTambah ke KeranjangBisa (tersimpan sementara)Bisa (tersimpan di akun)Checkout & PemesananTidak Bisa — muncul modalBisaPembayaran MidtransTidak BisaBisaRiwayat PesananTidak BisaBisaBeri Ulasan / TestimoniTidak BisaBisa (setelah pesanan selesai)
+3.2 Metode Login & Registrasi Pembeli
+Tersedia dua metode autentikasi untuk pembeli — keduanya menggunakan paket Laravel Socialite untuk Google OAuth:
+
+MetodeLibrary / PackageKelebihanEmail + PasswordLaravel Auth (bawaan)Kontrol penuh data, tidak bergantung pihak ketiga, cocok untuk semua penggunaLogin dengan GoogleLaravel Socialite (Google OAuth2)Satu klik, tidak perlu ingat password, data email & nama otomatis terisi dari akun Google
+3.3 Alur Registrasi Pembeli (Email + Password)
+StepTahapDetail1Isi Form RegistrasiNama lengkap, email, password (min 8 karakter), konfirmasi password, nomor WhatsApp2Isi Alamat LengkapJalan/RT/RW, kelurahan, kecamatan, kota/kabupaten, provinsi, kode pos — tersimpan sebagai alamat default pengiriman3Submit & Akun AktifAkun langsung aktif — tidak perlu verifikasi email (mempercepat proses untuk keperluan UMKM lokal)4Auto RedirectSetelah berhasil daftar, langsung diarahkan ke halaman yang sebelumnya ingin dikunjungi (contoh: kembali ke halaman checkout)
+3.4 Alur Login dengan Google OAuth
+StepTahapDetail1Klik Tombol GooglePembeli klik tombol Login dengan Google di halaman login atau modal popup2Redirect ke GoogleBrowser redirect ke halaman consent Google — pembeli pilih akun Google yang ingin dipakai3Callback ke LaravelGoogle kirim data (nama, email, Google ID) ke endpoint callback Laravel Socialite4Cek & Buat AkunSistem cek apakah email sudah terdaftar: jika ya, langsung login; jika belum, buat akun baru otomatis5Lengkapi ProfilJika akun baru dari Google, sistem arahkan ke halaman Lengkapi Profil untuk mengisi nomor WA dan alamat pengiriman6Masuk & RedirectPembeli masuk ke website, diarahkan kembali ke halaman asal (checkout atau keranjang)
+3.5 Mekanisme Modal Popup Auth
+Ketika pengunjung yang belum login mencoba melakukan aksi yang memerlukan autentikasi (klik Beli Sekarang, lanjut ke checkout, atau akses riwayat pesanan), sistem menampilkan modal popup autentikasi — bukan redirect halaman penuh.
+
+AspekDetail ImplementasiTrigger ModalKlik tombol Beli / Tambah ke Keranjang / Checkout / Riwayat Pesanan saat belum loginIsi ModalTab Login (Email+Password) dan tab Register, plus tombol Login dengan Google di kedua tabIntended URLURL tujuan awal disimpan di session — setelah berhasil login, langsung redirect ke halaman tersebutTeknologiAlpine.js untuk tampil/sembunyikan modal, Laravel session untuk menyimpan intended URLUX yang DihasilkanPengunjung tidak kehilangan konteks — setelah login dari modal, langsung lanjut ke proses checkout tanpa ulang dari awal
+3.6 Data Profil Pembeli & Manfaat untuk Pengiriman
+Data yang dikumpulkan saat registrasi dimanfaatkan langsung untuk mempercepat proses checkout — semua field alamat terisi otomatis dari profil akun pembeli.
+
+Data ProfilWajib/OpsionalManfaat LangsungNama LengkapWajibAuto-fill nama penerima di form checkoutEmailWajibIdentitas akun, notifikasi pesananNomor WhatsAppWajibAuto-fill nomor kontak, pemilik bisa hubungi pembeli via WAAlamat Jalan/RT/RWWajibAuto-fill alamat pengiriman di checkoutKelurahan & KecamatanWajibDetail lokasi untuk pengiriman yang akuratKota / KabupatenWajibAuto-fill kota tujuan, dasar kalkulasi ongkirProvinsiWajibInformasi pengiriman antar-provinsiKode PosWajibDiperlukan oleh jasa pengiriman (JNE, J&T, SiCepat)Foto ProfilOpsionalTampilan profil, otomatis dari foto Google jika daftar via OAuth
+
+BAB 4 — SPK SISI PEMBELI: "BANTU AKU PILIH"
+
+4.1 Latar Belakang Fitur
+Pengunjung yang datang ke website UMKM kuliner sering mengalami kebingungan saat dihadapkan dengan banyak pilihan produk (paradox of choice). Kondisi ini diperparah ketika produk akan diberikan kepada orang lain yang memiliki kondisi kesehatan khusus seperti diabetes, hipertensi, atau alergi tertentu.
+Fitur SPK Pembeli hadir sebagai personal food advisor digital yang membantu pengunjung menemukan produk yang paling sesuai dengan kondisi spesifik mereka hanya dalam beberapa langkah interaktif.
+
+4.2 Alur Wizard 4 Langkah
+
+StepPertanyaanPilihan Jawaban1Oleh-oleh untuk siapa?Untuk diri sendiri / Berdua atau pasangan / Keluarga kecil (3-5 orang) / Acara atau hajatan (6+ orang)2Budget yang tersedia?Di bawah Rp 50.000 / Rp 50.000 - Rp 150.000 / Rp 150.000 - Rp 300.000 / Di atas Rp 300.0003Preferensi rasa?Gurih atau asin / Manis / Pedas / Campuran atau tidak ada preferensi4*Kondisi khusus? (Opsional)Tidak ada / Alergi seafood atau udang / Diabetes (hindari gula tinggi) / Hipertensi (hindari garam tinggi) / Alergi ikan / Vegetarian*Step 4 bersifat opsional — user dapat melewatinya. Jika diisi, bobot kriteria kesehatan akan naik secara otomatis dalam kalkulasi SAW.
+
+4.3 Metode SPK: Simple Additive Weighting (SAW)
+Metode SAW dipilih karena sederhana, transparan, dan hasilnya mudah dijelaskan kepada pengguna awam. Setiap produk memiliki skor yang dihitung dari penjumlahan nilai ternormalisasi dikali bobot masing-masing kriteria.
+
+Kriteria dan Bobot SAW
+KriteriaBobot NormalBobot + Kondisi KesehatanTipeKesesuaian porsi (jumlah orang)25%20%BenefitKesesuaian budget (harga)25%20%Cost (lebih murah = lebih baik)Kesesuaian preferensi rasa25%15%BenefitKetahanan produk (masa simpan)15%10%BenefitKesesuaian kondisi kesehatan10%35%Benefit (naik jika step 4 diisi)TOTAL100%100%
+Formula SAW
+1. Normalisasi nilai setiap kriteria per produk:
+Rij = Xij / Max(Xij)   [untuk kriteria Benefit]
+Rij = Min(Xij) / Xij   [untuk kriteria Cost]
+2. Hitung skor akhir setiap produk:
+Vi = ? (Wj × Rij)      [jumlah bobot × nilai normalisasi]
+3. Urutkan produk berdasarkan nilai Vi tertinggi ke terendah.
+4. Tampilkan 3 produk teratas sebagai rekomendasi dengan penjelasan alasan.
+
+4.4 Contoh Output SPK Pembeli
+Skenario: Pembeli pilih Keluarga (3-5 orang) + Budget Rp 150.000 + Rasa Gurih + Kondisi Diabetes
+
+RankProdukSkorCatatan KesehatanAksi1Bandeng Presto Delta Premium0.91Kadar gula sangat rendah, aman diabetesPesan via WhatsApp / Beli Sekarang2Kerupuk Udang Crispy Sidoarjo0.74Kadar gula rendah, perhatikan porsiPesan via WhatsApp / Beli Sekarang3Terasi Udang Premium0.61Kadar gula rendah, kadar garam tinggiPesan via WhatsApp / Beli Sekarang
+
+BAB 5 — SPK SISI PENJUAL: "PRIORITAS PRODUK UNGGULAN"
+
+5.1 Latar Belakang Fitur
+Pemilik UMKM oleh-oleh Sidoarjo memiliki 10+ produk dengan karakteristik berbeda-beda dari sisi margin keuntungan, popularitas, kemudahan produksi, dan ketahanan produk. Setiap awal bulan atau menyambut momen tertentu (lebaran, liburan, akhir tahun), pemilik harus memutuskan produk mana yang perlu diproduksi lebih banyak dan diprioritaskan untuk promosi.
+Selama ini keputusan tersebut diambil berdasarkan perasaan dan pengalaman semata. SPK Penjual hadir untuk mengubah pengambilan keputusan tersebut menjadi berbasis data dengan output yang konkret, mudah dipahami, dan langsung bisa dieksekusi.
+
+5.2 Alur Dashboard SPK Penjual
+• Pemilik login ke dashboard dan membuka menu SPK Prioritas Produk
+• Sistem otomatis membaca semua data produk dari database (tidak perlu input ulang)
+• Pemilik mengisi 3 input tambahan yang simpel:
+- Momen bulan ini: Normal / Lebaran / Liburan Sekolah / Akhir Tahun
+- Produk mana yang stoknya sedang menumpuk (multi-select)
+- Produk mana yang bahan bakunya sedang mahal (multi-select)
+• Klik Hitung Rekomendasi — sistem proses AHP + SAW di backend
+• Output tampil: ranking semua produk + label aksi konkret per produk
+
+5.3 Metode SPK: AHP + SAW
+Tahap 1 menggunakan AHP (Analytic Hierarchy Process) untuk menentukan bobot antar kriteria secara dinamis berdasarkan momen yang dipilih pemilik. Tahap 2 menggunakan SAW untuk menghitung skor akhir setiap produk.
+
+Bobot Kriteria per Momen (Hasil AHP)
+KriteriaNormalLebaranLiburanAkhir TahunMargin keuntungan per produk30%25%30%25%Popularitas / rating produk25%30%35%30%Kemudahan & kecepatan produksi20%30%20%20%Ketersediaan bahan baku15%10%10%20%Ketahanan / masa simpan produk10%5%5%5%TOTAL100%100%100%100%
+Label Aksi Output SPK Penjual
+Range SkorLabel AksiRekomendasi Konkret0.80 - 1.00FOKUS UTAMAProduksi maksimal, tambah stok bahan baku, jadikan produk utama promosi bulan ini0.60 - 0.79PRODUKSI NORMALPertahankan jumlah produksi seperti biasa, tidak perlu tambahan khusus0.40 - 0.59PERTIMBANGKAN PROMOBuat paket bundling atau diskon khusus agar perputaran produk lebih cepat0.00 - 0.39EVALUASI ULANGKurangi jumlah produksi, pertimbangkan hiatus sementara atau reformulasi produk
+
+BAB 6 — SISTEM PEMESANAN & PEMBAYARAN
+
+6.1 Alur Pemesanan Lengkap
+NoTahapDetail1Pilih ProdukPengunjung browse katalog atau gunakan SPK Rekomendasi untuk menemukan produk yang sesuai2Keranjang BelanjaTambah produk ke keranjang, atur jumlah, lihat subtotal. Bisa lanjut belanja atau langsung checkout3Isi Data CheckoutInput: nama lengkap, nomor WhatsApp, alamat lengkap, kota, kode pos. Pilih metode: ambil di toko atau dikirim4Review PesananRingkasan produk, jumlah, harga, ongkir (jika dikirim), total pembayaran. Tombol konfirmasi dan bayar5Pembayaran MidtransKlik Bayar Sekarang ? Midtrans Snap popup muncul. Pilih metode: VA Bank, QRIS, GoPay/OVO/Dana, Kartu Kredit, Indomaret/Alfamart6Konfirmasi OtomatisMidtrans kirim webhook ke server Laravel. Status pesanan otomatis update di database. Notif WA otomatis ke pembeli & pemilik7Tracking PesananPembeli dapat nomor pesanan unik. Bisa lacak status via halaman /lacak-pesanan kapan saja
+6.2 Status Pesanan
+StatusKeteranganpendingPesanan dibuat, menunggu pembayaran dari pembeli (berlaku 1x24 jam)paidPembayaran berhasil dikonfirmasi otomatis oleh Midtrans via webhookprocessingPemilik sudah konfirmasi dan sedang menyiapkan produkshippedProduk sudah dikirim, pemilik input nomor resi pengirimancompletedPesanan selesai, pembeli menerima produk. Sistem minta ulasan/testimonicancelledPesanan dibatalkan (otomatis jika tidak bayar 24 jam, atau manual oleh pemilik)
+6.3 Integrasi Midtrans Sandbox untuk Demo Lomba
+Untuk keperluan demo lomba, integrasi menggunakan mode Sandbox Midtrans — tidak memerlukan uang sungguhan namun tampilan dan alur identik dengan production. Berikut metode pembayaran yang bisa didemonstrasikan:
+
+• Transfer Virtual Account: BCA, BRI, Mandiri, BNI, Permata
+• QRIS (scan QR code)
+• E-wallet: GoPay, OVO, Dana, ShopeePay
+• Kartu Kredit / Debit Visa & Mastercard
+• Gerai: Indomaret & Alfamart
+
+
+BAB 7 — SKEMA DATABASE (MySQL)
+
+Berikut adalah seluruh tabel database yang digunakan dalam website Sidoarjo Heritage beserta penjelasan setiap kolom dan relasinya.
+
+7.1 Tabel: users
+Tabel users digunakan untuk dua jenis akun sekaligus: pemilik UMKM (role: owner) dan pembeli (role: buyer). Kolom Google OAuth hanya terisi jika pengguna mendaftar/login via Google.
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPK, AUTO_INCREMENTPrimary key unik per usernameVARCHAR(255)NOT NULLNama lengkap (pemilik atau pembeli)emailVARCHAR(255)UNIQUE, NOT NULLEmail login, juga dari Google OAuth jika daftar via GooglepasswordVARCHAR(255)NULLABLEBcrypt — NULL jika akun dibuat via Google OAuth (tidak punya password)roleENUMNOT NULLJenis akun: owner (pemilik UMKM) atau buyer (pembeli)phoneVARCHAR(20)NULLABLENomor WhatsApp — wajib dilengkapi pembeli untuk keperluan pengirimanavatarVARCHAR(255)NULLABLEURL foto profil — otomatis dari Google jika login via OAuth— KOLOM KHUSUS PEMBELI (buyer) —Kolom berikut hanya relevan untuk role: buyeraddress_streetTEXTNULLABLEAlamat jalan, RT/RW — auto-fill ke checkoutaddress_villageVARCHAR(100)NULLABLEKelurahanaddress_districtVARCHAR(100)NULLABLEKecamatanaddress_cityVARCHAR(100)NULLABLEKota/Kabupaten — dasar kalkulasi ongkiraddress_provinceVARCHAR(100)NULLABLEProvinsiaddress_postal_codeVARCHAR(10)NULLABLEKode pos — diperlukan jasa pengiriman— KOLOM GOOGLE OAUTH —Kolom berikut hanya terisi jika login/daftar via Googlegoogle_idVARCHAR(255)UNIQUE, NULLABLEGoogle Account ID unik — identifier dari Google OAuthgoogle_tokenTEXTNULLABLEAccess token dari Google untuk keperluan refresh sessiongoogle_refresh_tokenTEXTNULLABLERefresh token Google untuk memperbarui access tokenis_profile_completeBOOLEANDEFAULT FALSEFlag: apakah pembeli sudah melengkapi nomor WA dan alamat (penting untuk Google OAuth baru)remember_tokenVARCHAR(100)NULLABLEToken fitur remember me Laravelcreated_atTIMESTAMPNULLABLEWaktu akun dibuatupdated_atTIMESTAMPNULLABLEWaktu akun terakhir diperbarui
+7.2 Tabel: categories
+Menyimpan kategori produk untuk pengelompokan di katalog.
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPK, AUTO_INCREMENTPrimary keynameVARCHAR(100)NOT NULLNama kategori (contoh: Ikan, Kerupuk, Bumbu)slugVARCHAR(100)UNIQUE, NOT NULLURL-friendly name untuk routingdescriptionTEXTNULLABLEDeskripsi singkat kategoricreated_atTIMESTAMPNULLABLEWaktu dibuatupdated_atTIMESTAMPNULLABLEWaktu diperbarui
+7.3 Tabel: products
+Tabel utama yang menyimpan semua data produk termasuk atribut SPK untuk kedua fitur rekomendasi.
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPK, AUTO_INCREMENTPrimary key produkcategory_idBIGINT UNSIGNEDFK ? categoriesRelasi ke tabel categoriesnameVARCHAR(255)NOT NULLNama produkslugVARCHAR(255)UNIQUE, NOT NULLURL-friendly untuk halaman detail produkdescriptionTEXTNOT NULLDeskripsi lengkap produkpriceDECIMAL(10,2)NOT NULLHarga jual produk dalam rupiahstockINTDEFAULT 0Jumlah stok tersediaimageVARCHAR(255)NULLABLEPath foto utama produkweight_gramINTNOT NULLBerat produk dalam gram untuk ongkiris_activeBOOLEANDEFAULT TRUEStatus produk aktif atau nonaktif di katalogis_best_sellerBOOLEANDEFAULT FALSELabel Best Seller di katalograting_avgDECIMAL(3,2)DEFAULT 0.00Rata-rata rating dari testimoni pelangganrating_countINTDEFAULT 0Total jumlah ulasan yang masuk— ATRIBUT SPK PEMBELI —Digunakan oleh fitur rekomendasi sisi pembeliserving_sizeINTNOT NULLEstimasi untuk berapa orang (porsi)taste_profileENUMNOT NULLKategori rasa: gurih, manis, pedas, campuransugar_levelENUMNOT NULLKadar gula: rendah, sedang, tinggisalt_levelENUMNOT NULLKadar garam: rendah, sedang, tinggicontains_seafoodBOOLEANDEFAULT FALSEMengandung seafood atau udangcontains_fishBOOLEANDEFAULT FALSEMengandung ikanshelf_life_daysINTNOT NULLKetahanan produk dalam hari— ATRIBUT SPK PENJUAL —Digunakan oleh fitur prioritas produk sisi penjualprofit_marginDECIMAL(5,2)NOT NULLPersentase margin keuntungan produk (%)production_difficultyENUMNOT NULLTingkat kesulitan produksi: mudah, sedang, sulitis_stock_surplusBOOLEANDEFAULT FALSEDitandai pemilik: stok sedang menumpukis_material_expensiveBOOLEANDEFAULT FALSEDitandai pemilik: bahan baku sedang mahalcreated_atTIMESTAMPNULLABLEWaktu produk ditambahkanupdated_atTIMESTAMPNULLABLEWaktu data produk terakhir diubah
+7.4 Tabel: orders
+Menyimpan data setiap transaksi pemesanan yang masuk dari pembeli.
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPK, AUTO_INCREMENTPrimary key pesananuser_idBIGINT UNSIGNEDFK ? users, NOT NULLRelasi ke akun pembeli yang melakukan pemesananorder_codeVARCHAR(20)UNIQUE, NOT NULLKode unik pesanan tampil ke pembeli (contoh: SH-20260427-0001)customer_nameVARCHAR(255)NOT NULLNama lengkap pembeli — snapshot dari profil saat checkoutcustomer_phoneVARCHAR(20)NOT NULLNomor WhatsApp — snapshot dari profil saat checkoutcustomer_emailVARCHAR(255)NULLABLEEmail pembeli — snapshot dari profil saat checkoutdelivery_methodENUMNOT NULLMetode: pickup (ambil di toko) atau delivery (dikirim)delivery_addressTEXTNULLABLEAlamat lengkap pengiriman (wajib jika delivery)delivery_cityVARCHAR(100)NULLABLEKota tujuan pengirimandelivery_postal_codeVARCHAR(10)NULLABLEKode pos tujuansubtotalDECIMAL(12,2)NOT NULLTotal harga produk sebelum ongkirshipping_costDECIMAL(10,2)DEFAULT 0Biaya ongkir (0 jika pickup)total_amountDECIMAL(12,2)NOT NULLTotal akhir yang harus dibayar (subtotal + ongkir)statusENUMDEFAULT 'pending'Status: pending, paid, processing, shipped, completed, cancelledpayment_methodVARCHAR(50)NULLABLEMetode bayar yang dipilih di Midtransmidtrans_order_idVARCHAR(100)UNIQUE, NULLABLEOrder ID yang dikirim ke Midtrans untuk rekonsiliasimidtrans_tokenTEXTNULLABLESnap token dari Midtrans untuk halaman pembayaranpaid_atTIMESTAMPNULLABLEWaktu pembayaran berhasil dikonfirmasitracking_numberVARCHAR(100)NULLABLENomor resi pengiriman (diisi pemilik)notesTEXTNULLABLECatatan khusus dari pembeli saat checkoutcreated_atTIMESTAMPNULLABLEWaktu pesanan dibuatupdated_atTIMESTAMPNULLABLEWaktu pesanan terakhir diperbarui
+7.5 Tabel: order_items
+Menyimpan detail produk dalam setiap pesanan (relasi many-to-many antara orders dan products).
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPK, AUTO_INCREMENTPrimary keyorder_idBIGINT UNSIGNEDFK ? ordersRelasi ke tabel ordersproduct_idBIGINT UNSIGNEDFK ? productsRelasi ke tabel productsproduct_nameVARCHAR(255)NOT NULLNama produk saat dipesan (snapshot, antisipasi perubahan nama)product_priceDECIMAL(10,2)NOT NULLHarga produk saat dipesan (snapshot harga)quantityINTNOT NULLJumlah unit produk yang dipesansubtotalDECIMAL(10,2)NOT NULLHarga x jumlah untuk item inicreated_atTIMESTAMPNULLABLEWaktu dibuatupdated_atTIMESTAMPNULLABLEWaktu diperbarui
+7.6 Tabel: testimonials
+Menyimpan ulasan dan rating dari pelanggan setelah pesanan selesai.
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPK, AUTO_INCREMENTPrimary keyorder_idBIGINT UNSIGNEDFK ? ordersRelasi ke pesanan yang sudah completedproduct_idBIGINT UNSIGNEDFK ? productsProduk yang diulascustomer_nameVARCHAR(255)NOT NULLNama pembeli (dari data order)ratingTINYINTNOT NULL (1-5)Rating bintang 1 sampai 5reviewTEXTNULLABLEIsi ulasan teks dari pelangganis_approvedBOOLEANDEFAULT FALSEModerasi pemilik sebelum tampil di halaman publikcreated_atTIMESTAMPNULLABLEWaktu ulasan dikirimupdated_atTIMESTAMPNULLABLEWaktu diperbarui
+7.7 Tabel: spk_logs
+Menyimpan riwayat setiap kalkulasi SPK yang pernah dilakukan — baik oleh pembeli maupun pemilik. Berguna untuk audit trail dan peningkatan sistem ke depannya.
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPK, AUTO_INCREMENTPrimary keytypeENUMNOT NULLJenis SPK: buyer (pembeli) atau seller (penjual)input_paramsJSONNOT NULLInput yang dimasukkan user dalam format JSONweights_usedJSONNOT NULLBobot kriteria yang digunakan dalam kalkulasiresultsJSONNOT NULLHasil ranking produk beserta skor masing-masingsession_idVARCHAR(100)NULLABLESession ID pengunjung (untuk buyer SPK)user_idBIGINT UNSIGNEDFK ? users, NULLABLEID pemilik (untuk seller SPK, nullable jika buyer)created_atTIMESTAMPNULLABLEWaktu kalkulasi dilakukanupdated_atTIMESTAMPNULLABLEWaktu diperbarui
+7.8 Tabel: store_settings
+Menyimpan konfigurasi umum toko yang bisa diubah pemilik melalui halaman Pengaturan di dashboard.
+KolomTipe DataConstraintKeteranganidBIGINT UNSIGNEDPKPrimary key (hanya 1 baris)store_nameVARCHAR(255)NOT NULLNama toko untuk tampilan di websitestore_taglineVARCHAR(255)NULLABLETagline utama di hero sectionstore_descriptionTEXTNULLABLEDeskripsi toko untuk halaman Tentang Kamistore_addressTEXTNOT NULLAlamat fisik tokostore_phoneVARCHAR(20)NOT NULLNomor WhatsApp utama tokostore_emailVARCHAR(255)NULLABLEEmail toko untuk kontakgoogle_maps_embedTEXTNULLABLEKode embed Google Maps untuk halaman lokasiinstagram_urlVARCHAR(255)NULLABLELink profil Instagram tokomidtrans_client_keyVARCHAR(255)NULLABLEClient key Midtrans untuk frontendmidtrans_server_keyVARCHAR(255)NULLABLEServer key Midtrans untuk backend (terenkripsi)midtrans_is_productionBOOLEANDEFAULT FALSEMode: FALSE = sandbox (demo), TRUE = production (live)created_atTIMESTAMPNULLABLEWaktu dibuatupdated_atTIMESTAMPNULLABLEWaktu diperbarui
+
+BAB 8 — RELASI ANTAR TABEL
+
+Tabel AsalRelasiTabel TujuanKeteranganordersMany to Oneusers (buyer)Setiap pesanan dimiliki oleh satu akun pembelitestimonialsMany to Oneusers (buyer)Ulasan dibuat oleh akun pembeli yang sudah bertransaksiproductsMany to OnecategoriesSetiap produk memiliki satu kategoriorder_itemsMany to OneordersSatu pesanan bisa memiliki banyak item produkorder_itemsMany to OneproductsSetiap item dalam pesanan merujuk ke satu produktestimonialsMany to OneordersUlasan berasal dari pesanan yang sudah selesaitestimonialsMany to OneproductsUlasan diberikan untuk produk spesifikspk_logsMany to OneusersLog SPK penjual tercatat atas nama pemilik yang login
+
+BAB 9 — TIMELINE PENGERJAAN 2 MINGGU
+
+HariFaseAnggota 1 (Backend + SPK)Anggota 2 (Frontend + UI)1-2Setup & FondasiSetup Laravel, konfigurasi MySQL, migration semua tabel, seeder data produkSetup Tailwind CSS, komponen UI dasar, sistem warna orange & font poppins3-4Halaman PublikController & model untuk produk, kategori, routing publikLanding page hero, halaman Tentang Kami, layout utama responsif5-6Katalog & SPK PembeliLogika SAW PHP untuk SPK pembeli, API endpoint rekomendasiHalaman katalog + filter, wizard UI 4 langkah SPK pembeli dengan Alpine.js7PemesananSistem keranjang belanja (session), controller checkout, logika Midtrans Snap tokenHalaman keranjang, form checkout, halaman review pesanan8-9Pembayaran & DashboardIntegrasi Midtrans webhook, update status otomatis, Laravel Breeze auth dashboardHalaman pembayaran, halaman sukses, halaman lacak pesanan, layout dashboard10-11SPK PenjualLogika AHP+SAW PHP untuk SPK penjual, endpoint dashboard SPKDashboard UI: halaman SPK penjual, visualisasi ranking, kelola produk & pesanan12-13Fitur PelengkapSistem testimoni, moderasi ulasan, update rating produk otomatisHalaman testimoni publik, halaman pengaturan dashboard, integrasi Instagram feed14FinalisasiTesting menyeluruh, bug fixing, optimasi query database, deploy ke hostingPolish UI, cek responsivitas mobile semua halaman, lighthouse performance
+9.1 Pembagian Kerja Ringkas
+Anggota 1 — Backend & SPKAnggota 2 — Frontend & UI• Konfigurasi Laravel & MySQL
+• Semua migration & seeder
+• Implementasi algoritma SAW & AHP
+• Integrasi Midtrans (token + webhook)
+• Controller, model, routing semua fitur
+• Deploy ke hosting/VPS• Desain sistem warna & tipografi
+• Semua halaman Blade + Tailwind CSS
+• Wizard SPK pembeli (Alpine.js)
+• Dashboard UI penjual
+• Responsivitas mobile semua halaman
+• Optimasi UI/UX & animasi halus
+
+BAB 10 — KEUNGGULAN KOMPETITIF
+
+Berikut adalah hal-hal yang membedakan website Sidoarjo Heritage dari peserta lomba lainnya:
+
+NoKeunggulanPenjelasan1Dua SPK dalam Satu WebsiteSPK sisi pembeli (rekomendasi produk) DAN SPK sisi penjual (prioritas produk) — belum pernah ada di lomba web UMKM sebelumnya2SPK Berbasis Kondisi KesehatanRekomendasi produk mempertimbangkan diabetes, hipertensi, alergi seafood, dan alergi ikan — solusi nyata yang belum disentuh website UMKM manapun3Full Payment GatewayIntegrasi Midtrans Snap dengan 20+ metode pembayaran — VA Bank, QRIS, GoPay, OVO, Dana, kartu kredit, minimarket4Tracking Pesanan Real-timePembeli bisa lacak status pesanan kapan saja dengan nomor pesanan — tidak perlu tanya ke WhatsApp pemilik5Dashboard Pemilik LengkapPemilik bisa kelola produk, pesanan, testimoni, dan melihat hasil SPK prioritas dari satu dashboard terintegrasi6Relevansi Tema Sangat TinggiSetiap fitur dapat dipetakan langsung ke poin tema lomba: visibilitas bisnis, jangkauan pasar, interaksi pelaku usaha dan pelanggan, inovasi interaktif
+— Dokumen Konsep Sidoarjo Heritage | WCC 2026 —
+Sidoarjo Heritage — Konsep Website UMKM   |   Web Creation Competition 2026
+
+Halaman    |   Dokumen Konsep Sidoarjo Heritage
+
